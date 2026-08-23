@@ -1,0 +1,18 @@
+.git
+.gitignore
+
+# 本地数据与产物
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/
+
+# 测试与覆盖率
+coverage.out
+*.test
