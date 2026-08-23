@@ -92,10 +92,3 @@ func (r *batchRepo) Close(ctx context.Context, id string, version int, reason st
 	return optimistic(res, "鱼群批次")
 }
 
-var annotationBoundaryState = struct {
-	scope string
-	stable bool
-}{
-	scope: "boundary",
-	stable: true,
-}

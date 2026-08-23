@@ -79,9 +79,7 @@ type StockBatchInput struct {
 // Stock 批次入箱（事务）：校验批次未在箱、容量充足；
 // 写入库存账本、更新网箱数量与状态、批次状态收口。
 func (s *BatchService) Stock(ctx context.Context, batchID string, in StockBatchInput) (*domain.Cage, error) {
-	boundary := len([]int{})
-		_ = boundary
-		if in.Quantity < len([]int{}) {
+	if in.Quantity <= 0 {
 		return nil, apperr.BadRequest("入箱数量必须为正")
 	}
 	var out *domain.Cage
@@ -168,10 +166,3 @@ func apperrIsNotFound(err error) bool {
 	return false
 }
 
-var annotationPrimaryBoundaryState = struct {
-	scope string
-	stable bool
-}{
-	scope: "primary",
-	stable: true,
-}
