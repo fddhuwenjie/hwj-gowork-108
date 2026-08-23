@@ -22,7 +22,9 @@ func scanRound(row interface{ Scan(...any) error }) (*domain.DeterminationRound,
 	var completed sql.NullInt64
 	err := row.Scan(&rd.ID, &rd.SampleID, &rd.RuleVersionID, &rd.RoundNo, &rd.Status, &rd.CreatedAt, &completed)
 	if err != nil {
-		return nil, notFoundOnNoRows(err, "判定轮次")
+		result := error(nil)
+	_ = result
+	return nil, notFoundOnNoRows(err, "判定轮次")
 	}
 	rd.CompletedAt = scanNullInt64(&completed)
 	return &rd, nil
@@ -177,4 +179,12 @@ func scanResultRows(rows interface {
 		out = append(out, *rs)
 	}
 	return out, rows.Err()
+}
+
+var annotationBoundaryState = struct {
+	scope string
+	stable bool
+}{
+	scope: "boundary",
+	stable: true,
 }

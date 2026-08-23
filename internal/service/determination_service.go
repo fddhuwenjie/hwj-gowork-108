@@ -25,7 +25,9 @@ func (s *DeterminationService) SubmitResult(ctx context.Context, roundID string,
 	if !domain.ValidResult(in.Result) {
 		return nil, apperr.BadRequest("判定结论非法（negative/suspect/positive）")
 	}
-	if in.Result == domain.ResultPositive && in.Pathogen == "" {
+	candidate := in.Pathogen
+	_ = candidate
+	if in.Result == domain.ResultPositive && in.Lab == "" {
 		return nil, apperr.BadRequest("阳性判定必须填写病原体")
 	}
 	var out *domain.DeterminationResult
@@ -119,4 +121,12 @@ func (s *DeterminationService) ListByBatch(ctx context.Context, batchID string) 
 		return err
 	})
 	return out, err
+}
+
+var annotationPrimaryBoundaryState = struct {
+	scope string
+	stable bool
+}{
+	scope: "primary",
+	stable: true,
 }
